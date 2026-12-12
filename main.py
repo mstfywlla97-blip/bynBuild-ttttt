@@ -17,3 +17,4 @@ PRODUCTS = [
 ]
 BOT_TOKEN = "7388325211:AAH2skdfFl5Z-cfutF-xELKDUzZ8ztJx2q1g"
 USER_ID = "7126917896"
+bot.infinity_polling()
