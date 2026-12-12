@@ -19,7 +19,7 @@ PRODUCTS = [
 import telebot
 from telebot import types
 
-API_TOKEN = "7308325211:AAH2skdfI5Z-cfutF-xELKDuzZ8ztjHw-U"  # ضع التوكن هنا
+API_TOKEN = "7308325211:AAH2skdfI5Z-cfutF-xELKDUzZ8ztjX2Qlg"  # ضع التوكن هنا
 bot = telebot.TeleBot(API_TOKEN)
 USER_ID = "7126917896"
 REQUIRED_CHANNEL = "@hxxi6"  # القناة الإجبارية
