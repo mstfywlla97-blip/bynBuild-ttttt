@@ -15,7 +15,7 @@ PRODUCTS = [
     ("سرير مزدوج", "300$", "غرف نوم"),
     ("مزهرية ديكور", "25$", "ديكور"),
 ]
-BOT_TOKEN = "7388325211:AAH2skdff15Z-cfutF-xELIGUzZ8zt3x2qI"
+BOT_TOKEN = "7308325211:AAH2skdfI5Z-cfutF-xELKDUzZ8ztjX2Qlg"
 USER_ID = "7126917896"
 bot = telebot.TeleBot(BOT_TOKEN)
 bot.infinity_polling()
