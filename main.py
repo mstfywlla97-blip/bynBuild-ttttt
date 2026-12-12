@@ -20,5 +20,7 @@ import telebot
 BOT_TOKEN = "7308325211:AAH2skdfI5Z-cfutF-xELKDUzZ8ztjX2Qlg"
 USER_ID = "7126917896"
 bot = telebot.TeleBot(BOT_TOKEN)
-
+@bot.message_handler(commands=["start"])
+def send_welcome(message):
+  bot.reply_to(message, "أهلاً بك في البوت!")
 bot.infinity_polling()
