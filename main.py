@@ -65,7 +65,7 @@ def send_welcome(message):
   bot.reply_to(
       message,
       "أهلاً بك! استخدم الأزرار أدناه للوصول للأدوات.",
-      reply_markup=main_menu(),
+        reply_markup=main_menu(),
   )
 
 
