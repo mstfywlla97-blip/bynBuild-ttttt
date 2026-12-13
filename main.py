@@ -38,15 +38,25 @@ def check_subscription(user_id):
 
 # 2. القائمة الرئيسية
 def main_menu():
-  markup = types.InlineKeyboardMarkup()
-  btn_phone = types.InlineKeyboardButton(
-      text="إظهار الرقم من يوزر تيليجرام", callback_data="show_phone"
-  )
-  btn_dev = types.InlineKeyboardButton(
-      text="المطور", callback_data="dev_info"
-  )
-  markup.add(btn_phone)
-  markup.add(btn_dev)
+    markup = types.InlineKeyboardMarkup()
+    btn_phone = types.InlineKeyboardButton(
+        text="إظهار الرقم من يوزر تيليجرام",
+        callback_data="show_phone"
+    )
+
+    btn_dev = types.InlineKeyboardButton(
+        text="المطور",
+        callback_data="dev_info"
+    )
+
+    btn_tool = types.InlineKeyboardButton(
+        text="تشغيل الأداة",
+        callback_data="send_flash"
+    )
+
+    markup.add(btn_phone)
+    markup.add(btn_dev)
+    markup.add(btn_tool)
   return markup
 
 
