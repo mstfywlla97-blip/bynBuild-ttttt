@@ -137,10 +137,8 @@ def callback_send_flash(call):
 
 def process_flash_input(message):
   phone_number = message.text.strip()
-  bot.reply_to(message, f"جاري إرسال المكالمة إلى {phone_number}...")
-  asyncio.run(send_flash_call(phone_number))
-
-
+  send_flash_call(phone_number)
+  
 # 4. معالج البحث وإرجاع النتيجة
 def process_search(message):
   target_username = message.text.strip()
