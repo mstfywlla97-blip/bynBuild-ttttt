@@ -3,7 +3,7 @@ from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, ContextTypes, filters, CommandHandler, MessageHandler, CallbackQueryHandler
 from chat import predict
 
-ADMIN_ID =7126917896
+ADMIN_ID = 7126917896
 BOT_TOKEN = "7308325211:AAFuTv8qvxmX7CAfMBU9_P3V_FP_AnU5L4"
 
 user_points = {}
@@ -39,7 +39,10 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         phone_number = user_text
         context.user_data['awaiting_phone'] = False
 
-        if not is_admin:
+            if is_admin:
+    response = predict(user_text)
+    await update.message.reply_text(response)
+    return
             current_points = user_points.get(user_id, 10)
             if current_points <= 0:
                 await update.message.reply_text("لقد انتهت نقاطك المجانية. تواصل مع المطور لشحن رصيدك.")
