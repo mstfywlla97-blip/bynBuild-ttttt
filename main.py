@@ -73,6 +73,9 @@ def send_welcome(message):
 @bot.callback_query_handler(func=lambda call: call.data == "show_phone")
 def callback_show_phone(call):
     if not check_subscription(call.message.from_user.id):
+        bot.send_message(call.message.chat.id, "يرجى الاشتراك أولاً للمتابعة.")
+        return
+
 @bot.callback_query_handler(func=lambda call: call.data == 'send_flash')
 def callback_send_flash(call):
     msg = bot.send_message(
