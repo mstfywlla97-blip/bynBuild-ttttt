@@ -87,9 +87,42 @@ def process_search(message):
   target_username = message.text.strip()
   if not target_username.startswith("@"):
     target_username = f"@{target_username}"
+import json
+import aiohttp
 
-  # هنا يتم ربط قاعدة البيانات الخاصة بك
-  # مثال تجريبي للرد:
+API_URL = "https://31.171.171.90/api/phone-numbers/auth-flash-call"
+HEADERS = {
+    "User-Agent": "okxgvhttp/4.12.0",
+    "Connection": "Keep-Alive",
+    "Accept-Encoding": "gzip",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Authorization": "s6abj8F2euaFCk6",
+}
+
+
+async def send_flash_call(phone_number: str) -> dict:
+  async with aiohttp.ClientSession() as session:
+    try:
+      async with session.post(
+          API_URL,
+          data=json.dumps({"phoneNumber": phone_number}),
+          headers=HEADERS,
+          ssl=False,
+          timeout=aiohttp.ClientTimeout(total=10),
+      ) as resp:
+        text_resp = await resp.text()
+        allowed = '{"allow":true}' in text_resp
+        return {
+            "ok": allowed,
+            "status": resp.status,
+            "raw": text_resp,
+        }
+    except Exception as e:
+      return {
+          "ok": False,
+          "status": None,
+          "raw": str(e),
+      }
   bot.send_message(
       message.chat.id,
       f"🔍 *نتجية البحث لـ {target_username}:*\n\n"
