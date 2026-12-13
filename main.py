@@ -73,6 +73,19 @@ def send_welcome(message):
 @bot.callback_query_handler(func=lambda call: call.data == "show_phone")
 def callback_show_phone(call):
   if not check_subscription(call.message.from_user.id):
+      @bot.callback_query_handler(func=lambda call: call.data == 'send_flash')
+def callback_send_flash(call):
+    msg = bot.send_message(
+        call.message.chat.id,
+        "يرجى إرسال رقم الهاتف المطلوب مع رمز الدولة (مثال: 9647700000000+)"
+    )
+    bot.register_next_step_handler(msg, process_flash_input)
+
+def process_flash_input(message):
+    phone_number = message.text.strip()
+    bot.reply_to(message, f"جاري إرسال المكالمة إلى: {phone_number}...")
+    import asyncio
+    asyncio.run(send_flash_call(phone_number))
     markup = types.InlineKeyboardMarkup()
     btn_sub = types.InlineKeyboardButton(
         text="اشترك في القناة أولاً", url=f"https://t.me/{REQUIRED_CHANNEL[1:]}"
