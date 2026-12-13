@@ -57,7 +57,7 @@ def main_menu():
     markup.add(btn_phone)
     markup.add(btn_dev)
     markup.add(btn_tool)
-  return markup
+    return markup
 
 
 @bot.message_handler(commands=["start"])
