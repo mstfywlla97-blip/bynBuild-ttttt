@@ -101,7 +101,7 @@ def process_flash_input(message):
     return
 
   # إذا كان مشتركاً، نطلب اليوزر
-  msg = bot.send_message(
+msg = bot.send_message(
       call.message.chat.id, "أرسل يوزر تيليجرام المطلوب (مثال: @username):"
   )
   bot.register_next_step_handler(msg, process_search)
