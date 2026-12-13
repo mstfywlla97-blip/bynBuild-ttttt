@@ -108,7 +108,7 @@ def process_flash_input(message):
 msg = bot.send_message(
       call.message.chat.id, "أرسل يوزر تيليجرام المطلوب (مثال: @username):"
   )
-  bot.register_next_step_handler(msg, process_search)
+bot.register_next_step_handler(msg, process_search)
 
 
 # 4. معالج البحث وإرجاع النتيجة
