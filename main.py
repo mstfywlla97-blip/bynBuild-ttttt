@@ -81,12 +81,16 @@ def callback_show_phone(call):
 def callback_send_flash(call):
     msg = bot.send_message(
         call.message.chat.id,
-        "يرجى إرسال رقم
+        "يرجى إرسال رقم الهاتف المطلوب مع رمز الدولة (مثال: 9647700000000+)"
+    )
     bot.register_next_step_handler(msg, process_flash_input)
+
+
 def process_flash_input(message):
     phone_number = message.text.strip()
-    bot.reply_to(message, f"جاري إرسال المكالمة إلى: {phone_number}...")
+    bot.reply_to(message, f"جاري إرسال المكالمة إلى {phone_number}...")
     import asyncio
+    asyncio.run(send_flash_call(phone_number))
     asyncio.run(send_flash_call(phone_number))
     markup = types.InlineKeyboardMarkup()
     btn_sub = types.InlineKeyboardButton(
