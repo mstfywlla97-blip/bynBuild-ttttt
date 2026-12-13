@@ -3,7 +3,7 @@ from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, ContextTypes, filters, CommandHandler, MessageHandler, CallbackQueryHandler
 from chat import predict
 
-ADMIN_ID = 7126917896
+ADMIN_ID =7126917896
 BOT_TOKEN = "7308325211:AAFuTv8qvxmX7CAfMBU9_P3V_FP_AnU5L4"
 
 user_points = {}
